@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎓 English Revision - Telecommuting</title>
+    <style>
+        /* ==================== RESET & BASE ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* ==================== LAYOUT ==================== */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 20px rgba(79, 70, 229, 0.3);
+        }
+
+        header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        /* ==================== CARDS ==================== */
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        /* ==================== NAVIGATION ==================== */
+        .nav-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .nav-btn {
+            padding: 20px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn .icon {
+            font-size: 2em;
+        }
+
+        .nav-btn.qcm { background: linear-gradient(135deg, #818cf8, #6366f1); color: white; }
+        .nav-btn.conjugaison { background: linear-gradient(135deg, #34d399, #10b981); color: white; }
+        .nav-btn.vocabulaire { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: white; }
+        .nav-btn.global { background: linear-gradient(135deg, #f472b6, #ec4899); color: white; }
+
+        .nav-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .nav-btn.active {
+            ring: 4px solid white;
+            box-shadow: 0 0 0 4px var(--primary);
+        }
+
+        /* ==================== PROGRESS BAR ==================== */
+        .progress-container {
+            background: var(--border);
+            border-radius: 10px;
+            height: 12px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--success));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            background: var(--bg);
+            padding: 12px 20px;
+            border-radius: 10px;
+            text-align: center;
+            flex: 1;
+            min-width: 100px;
+        }
+
+        .stat-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.85em;
+            color: var(--text-light);
+        }
+
+        /* ==================== QUESTIONS ==================== */
+        .question-container {
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .question-number {
+            background: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .question-type {
+            background: var(--bg);
+            color: var(--text-light);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+        }
+
+        .question-text {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .question-text .highlight {
+            background: linear-gradient(120deg, #fef3c7 0%, #fde68a 100%);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        /* ==================== OPTIONS ==================== */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            padding: 15px 20px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .option:hover:not(.disabled) {
+            border-color: var(--primary);
+            background: #f1f5f9;
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+            background: #eef2ff;
+        }
+
+        .option.correct {
+            border-color: var(--success);
+            background: #d1fae5;
+        }
+
+        .option.incorrect {
+            border-color: var(--error);
+            background: #fee2e2;
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .option-letter {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .option.correct .option-letter {
+            background: var(--success);
+            color: white;
+        }
+
+        .option.incorrect .option-letter {
+            background: var(--error);
+            color: white;
+        }
+
+        /* ==================== FILL IN THE BLANK ==================== */
+        .fill-blank-input {
+            border: 2px dashed var(--primary);
+            border-radius: 8px;
+            padding: 8px 15px;
+            font-size: 1em;
+            min-width: 150px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .fill-blank-input:focus {
+            outline: none;
+            border-style: solid;
+            background: #eef2ff;
+        }
+
+        .fill-blank-input.correct {
+            border-color: var(--success);
+            background: #d1fae5;
+        }
+
+        .fill-blank-input.incorrect {
+            border-color: var(--error);
+            background: #fee2e2;
+        }
+
+        /* ==================== FEEDBACK ==================== */
+        .feedback {
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback.correct {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            border-left: 4px solid var(--success);
+        }
+
+        .feedback.incorrect {
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+            border-left: 4px solid var(--error);
+        }
+
+        .feedback-title {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feedback-explanation {
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .feedback-explanation strong {
+            color: var(--primary-dark);
+        }
+
+        /* ==================== BUTTONS ==================== */
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        /* ==================== END SCREEN ==================== */
+        .end-screen {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .end-screen .emoji {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .end-screen h2 {
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        .score-display {
+            font-size: 3em;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+
+        .score-display.perfect {
+            color: var(--success);
+        }
+
+        .errors-list {
+            text-align: left;
+            background: #fef3c7;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .errors-list h3 {
+            color: var(--warning);
+            margin-bottom: 15px;
+        }
+
+        .error-item {
+            padding: 10px;
+            border-bottom: 1px solid #fde68a;
+            font-size: 0.95em;
+        }
+
+        .error-item:last-child {
+            border-bottom: none;
+        }
+
+        /* ==================== MENU SCREEN ==================== */
+        #menu-screen {
+            text-align: center;
+        }
+
+        .welcome-text {
+            font-size: 1.1em;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .feature {
+            background: var(--bg);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: left;
+        }
+
+        .feature h4 {
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .feature p {
+            color: var(--text-light);
+            font-size: 0.9em;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.5em;
+            }
+            
+            .nav-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .question-text {
+                font-size: 1.1em;
+            }
+            
+            .stats {
+                flex-direction: column;
+            }
+        }
+
+        /* ==================== HIDDEN UTILITY ==================== */
+        .hidden {
+            display: none !important;
+        }
+
+        /* ==================== TOOLTIP ==================== */
+        .tooltip {
+            position: relative;
+            cursor: help;
+            border-bottom: 1px dotted var(--text-light);
+        }
+
+        .tooltip:hover::after {
+            content: attr(data-tip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--text);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.85em;
+            white-space: nowrap;
+            z-index: 100;
+        }
+
+        /* ==================== GRAMMAR SECTION ==================== */
+        .grammar-hint {
+            background: #e0e7ff;
+            border-radius: 8px;
+            padding: 10px 15px;
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: var(--primary-dark);
+        }
+
+        .grammar-hint::before {
+            content: "💡 ";
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🎓 English Revision - Telecommuting</h1>
+        <p>Système de révision intelligent avec répétition espacée</p>
+    </header>
+
+    <div class="container">
+        <!-- ==================== MENU SCREEN ==================== -->
+        <div id="menu-screen">
+            <div class="card">
+                <h2>📚 Choisissez votre mode d'entraînement</h2>
+                <p class="welcome-text">
+                    Ce site utilise la technique d'<strong>active recall</strong> et de <strong>répétition espacée</strong> 
+                    pour optimiser votre mémorisation. Les questions ratées seront automatiquement reproposées jusqu'à maîtrise complète.
+                </p>
+                
+                <div class="nav-buttons">
+                    <button class="nav-btn qcm" onclick="startMode('qcm')">
+                        <span class="icon">📝</span>
+                        <span>Mode QCM</span>
+                        <small>42 questions</small>
+                    </button>
+                    <button class="nav-btn conjugaison" onclick="startMode('conjugaison')">
+                        <span class="icon">🔄</span>
+                        <span>Conjugaison</span>
+                        <small>Preterit / Present Perfect</small>
+                    </button>
+                    <button class="nav-btn vocabulaire" onclick="startMode('vocabulaire')">
+                        <span class="icon">📖</span>
+                        <span>Vocabulaire</span>
+                        <small>Synonymes & définitions</small>
+                    </button>
+                    <button class="nav-btn global" onclick="startMode('global')">
+                        <span class="icon">🎯</span>
+                        <span>Entraînement Global</span>
+                        <small>Toutes les questions mélangées</small>
+                    </button>
+                </div>
+
+                <div class="features">
+                    <div class="feature">
+                        <h4>🧠 Apprentissage adaptatif</h4>
+                        <p>Séries de 5 questions avec relance automatique des erreurs</p>
+                    </div>
+                    <div class="feature">
+                        <h4>📊 Suivi de progression</h4>
+                        <p>Score en temps réel et historique des erreurs</p>
+                    </div>
+                    <div class="feature">
+                        <h4>💬 Feedback intelligent</h4>
+                        <p>Explications détaillées pour chaque réponse</p>
+                    </div>
+                    <div class="feature">
+                        <h4>🔀 Randomisation</h4>
+                        <p>Questions et réponses mélangées à chaque session</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== QUIZ SCREEN ==================== -->
+        <div id="quiz-screen" class="hidden">
+            <div class="card">
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="current-score">0</div>
+                        <div class="stat-label">Score</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="streak">0</div>
+                        <div class="stat-label">Série</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="errors-count">0</div>
+                        <div class="stat-label">Erreurs</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="remaining">0</div>
+                        <div class="stat-label">Restantes</div>
+                    </div>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div class="card" id="question-card">
+                <!-- Question content will be dynamically inserted here -->
+            </div>
+        </div>
+
+        <!-- ==================== END SCREEN ==================== -->
+        <div id="end-screen" class="hidden">
+            <div class="card end-screen">
+                <div class="emoji" id="end-emoji">🎉</div>
+                <h2 id="end-title">Série terminée !</h2>
+                <div class="score-display" id="final-score">0/5</div>
+                <p id="end-message">Continuez comme ça !</p>
+
+                <div id="errors-container" class="errors-list hidden">
+                    <h3>⚠️ Questions à revoir :</h3>
+                    <div id="errors-display"></div>
+                </div>
+
+                <div class="btn-container">
+                    <button class="btn btn-warning" id="retry-errors-btn" onclick="retryErrors()">
+                        🔄 Revoir les erreurs
+                    </button>
+                    <button class="btn btn-primary" onclick="continuePractice()">
+                        ➡️ Continuer
+                    </button>
+                    <button class="btn btn-outline" onclick="backToMenu()">
+                        🏠 Menu
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== DATA: QUESTIONS DATABASE ====================
+        
+        /**
+         * Structure des questions :
+         * - id: identifiant unique
+         * - type: 'qcm' | 'conjugaison' | 'vocabulaire'
+         * - category: sous-catégorie pour le filtrage
+         * - question: texte de la question
+         * - options: tableau des choix (pour QCM)
+         * - correct: index de la bonne réponse ou réponse attendue
+         * - explanation: explication pédagogique
+         * - difficulty: 1-3 (facile à difficile)
+         */
+
+        const questionsDB = {
+            qcm: [
+                // ===== COMPRÉHENSION DU TEXTE =====
+                {
+                    id: 'qcm1',
+                    question: 'According to the text, what is easier to do with a telecommuter compared to an in-house employee?',
+                    options: ['Promote them', 'Fire them', 'Train them', 'Supervise them'],
+                    correct: 1,
+                    explanation: 'Le texte dit : "Firing a telecommuter is a lot easier than doing the same with an in-house employee." Licencier un télétravailleur est plus facile car il y a moins d\'attaches personnelles.',
+                    difficulty: 1
+                },
+                {
+                    id: 'qcm2',
+                    question: 'What does Paul say about working alone in remote solitude?',
+                    options: ['It is perfect for everyone', 'It is not for everyone', 'It is impossible', 'It is the best option'],
+                    correct: 1,
+                    explanation: 'Paul dit clairement : "working alone in remote solitude is not for everyone" - travailler seul à distance ne convient pas à tout le monde.',
+                    difficulty: 1
+                },
+                {
+                    id: 'qcm3',
+                    question: 'What advantage of telecommuting is mentioned regarding daily commute?',
+                    options: ['Free parking', 'No traffic/rat race', 'Company car', 'Public transport pass'],
+                    correct: 1,
+                    explanation: '"It does have the advantage of avoiding the proverbial rat race on the motorway every day" - le télétravail permet d\'éviter les embouteillages quotidiens.',
+                    difficulty: 1
+                },
+                {
+                    id: 'qcm4',
+                    question: 'How did Paul find his telecommuting opportunity?',
+                    options: ['Through a friend', 'At a job fair', 'On a website', 'In a newspaper'],
+                    correct: 2,
+                    explanation: '"Last fall, I happened to come across a site while looking for opportunities to telecommute" - il a trouvé l\'opportunité sur un site web.',
+                    difficulty: 1
+                },
+                {
+                    id: 'qcm5',
+                    question: 'What is the name of Paul\'s column?',
+                    options: ['Teleworking Today', 'Technosporting', 'Working Remote', 'Digital Life'],
+                    correct: 1,
+                    explanation: 'Le texte mentionne : "My column, Technosporting, was instantly welcome with great enthusiasm."',
+                    difficulty: 1
+                },
+                {
+                    id: 'qcm6',
+                    question: 'How often was Paul\'s column published initially?',
+                    options: ['Weekly', 'Biweekly (every two weeks)', 'Monthly', 'Daily'],
+                    correct: 1,
+                    explanation: '"I could start writing a column on a biweekly basis" - initialement toutes les deux semaines, puis augmenté à hebdomadaire.',
+                    difficulty: 2
+                },
+                {
+                    id: 'qcm7',
+                    question: 'Where does Paul\'s employer live?',
+                    options: ['Florida', 'Texas', 'California', 'New York'],
+                    correct: 1,
+                    explanation: '"My employer is in Texas and I live in Florida" - l\'employeur est au Texas.',
+                    difficulty: 1
+                },
+                {
+                    id: 'qcm8',
+                    question: 'How many times have Paul and his employer met in person?',
+                    options: ['Never', 'Once', 'Twice', 'Several times'],
+                    correct: 1,
+                    explanation: '"Although we\'ve only met personally once, we have a wonderful working relationship."',
+                    difficulty: 1
+                },
+                {
+                    id: 'qcm9',
+                    question: 'How does Paul get paid?',
+                    options: ['Hourly rate', 'By what he produces/turns in', 'Fixed monthly salary', 'Commission only'],
+                    correct: 1,
+                    explanation: '"What I do is not like working hourly. I get paid by what I turn in" - il est payé selon sa production.',
+                    difficulty: 2
+                },
+                {
+                    id: 'qcm10',
+                    question: 'What quality does Paul say is essential for telecommuters?',
+                    options: ['Creativity', 'Self-discipline', 'Technical skills', 'Leadership'],
+                    correct: 1,
+                    explanation: '"you\'d better have the self-discipline to get your work done" - l\'autodiscipline est essentielle.',
+                    difficulty: 1
+                },
+                // ===== VOCABULAIRE CONTEXTUEL =====
+                {
+                    id: 'qcm11',
+                    question: 'What does "the proverbial rat race" refer to in the text?',
+                    options: ['A sports competition', 'Daily commute/traffic stress', 'Office politics', 'Competition for promotion'],
+                    correct: 1,
+                    explanation: '"Rat race" est une expression qui désigne la course effrénée du quotidien, ici spécifiquement les trajets domicile-travail stressants.',
+                    difficulty: 2
+                },
+                {
+                    id: 'qcm12',
+                    question: 'What does "biweekly" mean?',
+                    options: ['Twice a week', 'Every two weeks', 'Every week', 'Every month'],
+                    correct: 1,
+                    explanation: '⚠️ PIÈGE CLASSIQUE : "Biweekly" signifie "toutes les deux semaines" (every two weeks), PAS "deux fois par semaine".',
+                    difficulty: 2
+                },
+                {
+                    id: 'qcm13',
+                    question: 'What does "to pitch an idea" mean?',
+                    options: ['To reject an idea', 'To propose/present an idea', 'To criticize an idea', 'To steal an idea'],
+                    correct: 1,
+                    explanation: '"To pitch" signifie proposer ou présenter une idée de manière convaincante. Paul a "pitched a column idea" = proposé une idée de chronique.',
+                    difficulty: 2
+                },
+                {
+                    id: 'qcm14',
+                    question: 'In the text, "One ad struck me" means the ad:',
+                    options: ['Hit me physically', 'Made a strong impression on me', 'Confused me', 'Scared me'],
+                    correct: 1,
+                    explanation: '"To strike someone" (au sens figuré) = faire forte impression, frapper l\'esprit. L\'annonce l\'a particulièrement marqué.',
+                    difficulty: 2
+                },
+                {
+                    id: 'qcm15',
+                    question: 'What does "firing" mean in the context of employment?',
+                    options: ['Promoting', 'Training', 'Dismissing/letting go', 'Hiring'],
+                    correct: 2,
+                    explanation: '"To fire" = licencier, renvoyer quelqu\'un de son emploi. "Firing a telecommuter is easier..."',
+                    difficulty: 1
+                },
+                // ===== VRAI/FAUX TRANSFORMÉS EN QCM =====
+                {
+                    id: 'qcm16',
+                    question: 'According to the text, telecommuters have MORE job security than office workers.',
+                    options: ['True', 'False'],
+                    correct: 1,
+                    explanation: 'FAUX - Le texte dit l\'inverse : "Firing a telecommuter is a lot easier" - les télétravailleurs ont MOINS de sécurité d\'emploi.',
+                    difficulty: 2
+                },
+                {
+                    id: 'qcm17',
+                    question: 'Paul has a fixed salary.',
+                    options: ['True', 'False'],
+                    correct: 1,
+                    explanation: 'FAUX - "I get paid by what I turn in" - il est payé selon sa production, pas un salaire fixe.',
+                    difficulty: 1
+                },
+                {
+                    id: 'qcm18',
+                    question: 'Paul can work for more than one employer.',
+                    options: ['True', 'False'],
+                    correct: 0,
+                    explanation: 'VRAI - "It also allows me to work for more than one employer".',
+                    difficulty: 1
+                },
+                {
+                    id: 'qcm19',
+                    question: 'Paul and his employer have regular face-to-face meetings.',
+                    options: ['True', 'False'],
+                    correct: 1,
+                    explanation: 'FAUX - "we\'ve only met personally once" - ils ne se sont rencontrés qu\'une seule fois en personne.',
+                    difficulty: 1
+                },
+                {
+                    id: 'qcm20',
+                    question: 'According to Paul, bad days are acceptable when telecommuting.',
+                    options: ['True', 'False'],
+                    correct: 1,
+                    explanation: 'FAUX - "There are no exceptions, no bad days, and failure is simply not an option."',
+                    difficulty: 2
+                },
+                // ===== TEXTE À TROUS (EXERCICE H) =====
+                {
+                    id: 'qcm21',
+                    question: 'Complete: "Now more than ever, it is possible for many different types of _____ to work from home."',
+                    options: ['students', 'professionals', 'managers', 'employees'],
+                    correct: 1,
+                    explanation: '"Professionals" est le mot approprié car le texte parle de différents types de professionnels qui peuvent télétravailler.',
+                    difficulty: 1
+                },
+                {
+                    id: 'qcm22',
+                    question: 'Complete: "More and more businesses are allowing employees to work from home, _____ commute time."',
+                    options: ['increasing', 'eliminating', 'extending', 'enjoying'],
+                    correct: 1,
+                    explanation: '"Eliminating" = éliminer. Le télétravail élimine le temps de trajet.',
+                    difficulty: 2
+                },
+                {
+                    id: 'qcm23',
+                    question: 'Complete: "You should make a _____ plan to approach your employer about working from home."',
+                    options: ['quick', 'strategic', 'simple', 'flexible'],
+                    correct: 1,
+                    explanation: '"Strategic" = stratégique. Il faut un plan stratégique pour convaincre son employeur.',
+                    difficulty: 2
+                },
+                {
+                    id: 'qcm24',
+                    question: 'Complete: "Also be prepared to be _____ when negotiating a work from home arrangement."',
+                    options: ['strict', 'firm', 'flexible', 'demanding'],
+                    correct: 2,
+                    explanation: '"Flexible" - il faut être flexible lors des négociations pour augmenter ses chances.',
+                    difficulty: 1
+                },
+                {
+                    id: 'qcm25',
+                    question: 'Complete: "Working from home can increase company _____ by reducing office costs."',
+                    options: ['profits', 'efficiency', 'staff', 'problems'],
+                    correct: 1,
+                    explanation: '"Efficiency" = efficacité. Le télétravail peut améliorer l\'efficacité de l\'entreprise.',
+                    difficulty: 2
+                },
+                // ===== REFORMULATION (EXERCICE G) =====
+                {
+                    id: 'qcm26',
+                    question: '"They expect that Paul will be a very successful freelancer" can be rephrased as:',
+                    options: [
+                        'Paul expects to be successful',
+                        'Paul is expected to be a very successful freelancer',
+                        'Paul will expect success',
+                        'They are expecting Paul'
+                    ],
+                    correct: 1,
+                    explanation: 'Transformation en voix passive : "They expect that Paul will be..." → "Paul is expected to be..."',
+                    difficulty: 2
+                },
+                {
+                    id: 'qcm27',
+                    question: '"Paul hasn\'t regretted his decision" can be rephrased starting with "By no means...":',
+                    options: [
+                        'By no means Paul has regretted his decision',
+                        'By no means has Paul regretted his decision',
+                        'By no means Paul regretted his decision',
+                        'By no means did Paul regret his decision'
+                    ],
+                    correct: 1,
+                    explanation: '⚠️ Inversion après "By no means" : auxiliaire + sujet + verbe. "By no means HAS Paul regretted..."',
+                    difficulty: 3
+                },
+                {
+                    id: 'qcm28',
+                    question: '"Paul works very hard so as not to miss any deadline" means:',
+                    options: [
+                        'Paul works hard despite missing deadlines',
+                        'Paul works hard in order not to miss any deadline',
+                        'Paul misses deadlines because he works hard',
+                        'Paul doesn\'t work hard but meets deadlines'
+                    ],
+                    correct: 1,
+                    explanation: '"So as not to" = "in order not to" = afin de ne pas. Les deux expriment le but/l\'objectif.',
+                    difficulty: 2
+                },
+                {
+                    id: 'qcm29',
+                    question: '"Paul never goes to the office" can be rephrased with inversion as:',
+                    options: [
+                        'Never Paul goes to the office',
+                        'Never does Paul go to the office',
+                        'Never did Paul go to the office',
+                        'Paul does never go to the office'
+                    ],
+                    correct: 1,
+                    explanation: 'Inversion après "Never" au présent : Never + auxiliaire DO/DOES + sujet + verbe base. "Never DOES Paul GO..."',
+                    difficulty: 3
+                },
+                {
+                    id: 'qcm30',
+                    question: '"They didn\'t pay him enough, so Paul quit his job" in passive voice becomes:',
+                    options: [
+                        'Paul wasn\'t paid enough, so he quit his job',
+                        'Paul didn\'t get paid enough, so he quit',
+                        'Paul was not paid enough, so he quitted',
+                        'Both A and B are correct'
+                    ],
+                    correct: 3,
+                    explanation: 'Les deux formes A et B sont correctes. "Wasn\'t paid" et "didn\'t get paid" sont équivalentes. Note : "quit" reste "quit" au passé (pas "quitted").',
+                    difficulty: 2
+                },
+                // ===== COMPRÉHENSION AVANCÉE =====
+                {
+                    id: 'qcm31',
+                    question: 'What does "flexibility in your schedule" mean in the context?',
+                    options: [
+                        'Working more hours',
+                        'Having fixed working hours',
+                        'Being able to choose when you work',
+                        'Working only at night'
+                    ],
+                    correct: 2,
+                    explanation: 'La flexibilité de l\'emploi du temps signifie pouvoir choisir ses heures de travail selon ses préférences et contraintes personnelles.',
+                    difficulty: 1
+                },
+                {
+                    id: 'qcm32',
+                    question: 'Why does Paul say "failure is simply not an option"?',
+                    options: [
+                        'Because his employer is very strict',
+                        'Because telecommuters must be reliable to keep their jobs',
+                        'Because he never fails',
+                        'Because he doesn\'t like to fail'
+                    ],
+                    correct: 1,
+                    explanation: 'Les télétravailleurs sont jugés uniquement sur leurs résultats. Sans fiabilité et respect des délais, ils perdent leur emploi.',
+                    difficulty: 2
+                },
+                {
+                    id: 'qcm33',
+                    question: 'What does Paul mean by "think long and hard about it"?',
+                    options: [
+                        'Make a quick decision',
+                        'Consider it carefully before deciding',
+                        'Don\'t think about it',
+                        'Ask others for advice'
+                    ],
+                    correct: 1,
+                    explanation: '"Think long and hard" = réfléchir longuement et sérieusement. Paul conseille de bien peser le pour et le contre avant de se lancer.',
+                    difficulty: 1
+                },
+                {
+                    id: 'qcm34',
+                    question: 'According to the text, telecommuters are judged by:',
+                    options: [
+                        'How many hours they work',
+                        'What they produce',
+                        'How often they come to the office',
+                        'Their appearance'
+                    ],
+                    correct: 1,
+                    explanation: '"you don\'t see them while they are working; only what they produce" - seuls les résultats comptent.',
+                    difficulty: 1
+                },
+                {
+                    id: 'qcm35',
+                    question: 'What happened to Paul\'s column within a month?',
+                    options: [
+                        'It was cancelled',
+                        'It stayed biweekly',
+                        'It became weekly',
+                        'It became daily'
+                    ],
+                    correct: 2,
+                    explanation: '"Within a month it was increased to weekly" - la fréquence est passée de bimensuelle à hebdomadaire.',
+                    difficulty: 1
+                },
+                // ===== QUESTIONS SUR LES CONSEILS =====
+                {
+                    id: 'qcm36',
+                    question: 'What advice would Paul give to aspiring telecommuters?',
+                    options: [
+                        'Jump in without thinking',
+                        'Think carefully and have self-discipline',
+                        'Work as many hours as possible',
+                        'Meet your employer often'
+                    ],
+                    correct: 1,
+                    explanation: 'Paul recommande de bien réfléchir ("think long and hard") et d\'avoir de l\'autodiscipline ("self-discipline").',
+                    difficulty: 1
+                },
+                {
+                    id: 'qcm37',
+                    question: 'When negotiating telecommuting with an employer, you should:',
+                    options: [
+                        'Be demanding',
+                        'Be flexible',
+                        'Threaten to quit',
+                        'Accept any terms'
+                    ],
+                    correct: 1,
+                    explanation: '"Be prepared to be flexible when negotiating" - la flexibilité augmente les chances de succès.',
+                    difficulty: 1
+                },
+                {
+                    id: 'qcm38',
+                    question: 'What type of plan should you make before approaching your employer about telecommuting?',
+                    options: [
+                        'A vacation plan',
+                        'A strategic plan',
+                        'A retirement plan',
+                        'A simple plan'
+                    ],
+                    correct: 1,
+                    explanation: '"You should make a strategic plan to approach your employer" - un plan stratégique bien pensé.',
+                    difficulty: 1
+                },
+                // ===== EXPRESSION ÉCRITE PRÉPARATION =====
+                {
+                    id: 'qcm39',
+                    question: 'Which is an advantage of telecommuting mentioned in the texts?',
+                    options: [
+                        'More job security',
+                        'Higher salary',
+                        'No commute/traffic',
+                        'Free equipment'
+                    ],
+                    correct: 2,
+                    explanation: 'L\'élimination du trajet domicile-travail (commute) est un avantage majeur mentionné.',
+                    difficulty: 1
+                },
+                {
+                    id: 'qcm40',
+                    question: 'Which is a disadvantage or challenge of telecommuting?',
+                    options: [
+                        'Too much supervision',
+                        'Distractions at home',
+                        'Too many meetings',
+                        'Expensive equipment'
+                    ],
+                    correct: 1,
+                    explanation: 'Les distractions à domicile sont un défi majeur du télétravail. Il faut de l\'autodiscipline pour les gérer.',
+                    difficulty: 1
+                },
+                {
+                    id: 'qcm41',
+                    question: 'The word "remotely" in telecommuting context means:',
+                    options: [
+                        'Slightly', 
+                        'From a distance/not in the office',
+                        'Rarely',
+                        'Automatically'
+                    ],
+                    correct: 1,
+                    explanation: '"Remotely" dans ce contexte = à distance. "Work remotely" = travailler à distance, hors du bureau.',
+                    difficulty: 1
+                },
+                {
+                    id: 'qcm42',
+                    question: '"Distractions" in a home office context refers to:',
+                    options: [
+                        'Colleagues', 
+                        'Things that take your attention away from work',
+                        'Technical problems',
+                        'Deadlines'
+                    ],
+                    correct: 1,
+                    explanation: 'Les distractions sont les éléments qui détournent l\'attention du travail : enfants, TV, tâches ménagères, etc.',
+                    difficulty: 1
+                }
+            ],
+
+            conjugaison: [
+                // ===== PRETERIT VS PRESENT PERFECT =====
+                {
+                    id: 'conj1',
+                    question: 'Choose the correct tense: "Last fall, I _____ to come across a site." (happen)',
+                    options: ['happened', 'have happened', 'has happened', 'was happening'],
+                    correct: 0,
+                    explanation: '⏰ PRETERIT : "Last fall" indique un moment précis dans le passé → PRETERIT obligatoire.',
+                    difficulty: 1
+                },
+                {
+                    id: 'conj2',
+                    question: 'Choose the correct tense: "I _____ a particular good experience with telecommuting." (have)',
+                    options: ['had', 'have had', 'has had', 'was having'],
+                    correct: 1,
+                    explanation: '🔗 PRESENT PERFECT : L\'expérience continue d\'être pertinente au présent. "I\'ve had" = j\'ai eu (et c\'est toujours valable).',
+                    difficulty: 2
+                },
+                {
+                    id: 'conj3',
+                    question: 'Choose: "From that day on, I _____ asked to contribute with several articles." (be)',
+                    options: ['was', 'have been', 'had been', 'am'],
+                    correct: 1,
+                    explanation: '🔗 PRESENT PERFECT : "From that day on" = depuis ce jour → action qui continue jusqu\'au présent.',
+                    difficulty: 2
+                },
+                {
+                    id: 'conj4',
+                    question: 'Choose: "Within a few days, I _____ contacted." (be)',
+                    options: ['was', 'have been', 'had been', 'am being'],
+                    correct: 0,
+                    explanation: '⏰ PRETERIT : "Within a few days" = en quelques jours (moment précis du passé).',
+                    difficulty: 1
+                },
+                {
+                    id: 'conj5',
+                    question: 'Choose: "Although we _____ only once, we have a wonderful relationship." (meet)',
+                    options: ['met', 'have met', 'had met', 'meet'],
+                    correct: 1,
+                    explanation: '🔗 PRESENT PERFECT avec "only once" : l\'action passée a un lien avec le présent (la relation actuelle).',
+                    difficulty: 2
+                },
+                {
+                    id: 'conj6',
+                    question: 'Choose: "My column _____ instantly welcome." (be)',
+                    options: ['was', 'has been', 'had been', 'is'],
+                    correct: 0,
+                    explanation: '⏰ PRETERIT : Action terminée dans le passé, moment de la publication de la chronique.',
+                    difficulty: 1
+                },
+                {
+                    id: 'conj7',
+                    question: 'Choose: "I _____ the editor through an e-mail message." (contact)',
+                    options: ['contacted', 'have contacted', 'had contacted', 'contact'],
+                    correct: 0,
+                    explanation: '⏰ PRETERIT : Narration d\'événements passés dans l\'ordre chronologique.',
+                    difficulty: 1
+                },
+                {
+                    id: 'conj8',
+                    question: 'Choose: "Paul _____ his decision." (not regret)',
+                    options: ['didn\'t regret', 'hasn\'t regretted', 'doesn\'t regret', 'won\'t regret'],
+                    correct: 1,
+                    explanation: '🔗 PRESENT PERFECT avec négation : "hasn\'t regretted" = il n\'a pas regretté (et ne regrette toujours pas).',
+                    difficulty: 2
+                },
+                {
+                    id: 'conj9',
+                    question: 'Choose: "Within a month, it _____ to weekly." (increase)',
+                    options: ['increased', 'has increased', 'had increased', 'was increasing'],
+                    correct: 0,
+                    explanation: '⏰ PRETERIT : "Within a month" = en un mois (période définie dans le passé).',
+                    difficulty: 1
+                },
+                {
+                    id: 'conj10',
+                    question: 'Choose: "I _____ quite proud of what I _____ as a telecommuter." (be, accomplish)',
+                    options: ['am / have accomplished', 'was / accomplished', 'am / accomplished', 'have been / accomplish'],
+                    correct: 0,
+                    explanation: '🔗 PRESENT PERFECT : "I am proud of what I HAVE ACCOMPLISHED" - fierté actuelle basée sur des accomplissements passés.',
+                    difficulty: 2
+                },
+                // ===== TRANSFORMATION DE PHRASES =====
+                {
+                    id: 'conj11',
+                    question: 'Transform to present perfect: "Paul started telecommuting in 2016."',
+                    options: [
+                        'Paul has started telecommuting since 2016',
+                        'Paul has been telecommuting since 2016',
+                        'Paul is telecommuting since 2016',
+                        'Paul started telecommuting since 2016'
+                    ],
+                    correct: 1,
+                    explanation: '🔗 PRESENT PERFECT CONTINUOUS avec "since" pour une action qui dure : "has been telecommuting since..."',
+                    difficulty: 2
+                },
+                {
+                    id: 'conj12',
+                    question: 'Choose: "They _____ that Paul will be successful." (expect)',
+                    options: ['expected', 'expect', 'have expected', 'are expecting'],
+                    correct: 1,
+                    explanation: 'PRÉSENT SIMPLE pour exprimer une attente/opinion actuelle : "They expect that..."',
+                    difficulty: 1
+                },
+                {
+                    id: 'conj13',
+                    question: 'Choose: "Paul _____ to the office yesterday." (not go)',
+                    options: ['didn\'t go', 'hasn\'t gone', 'doesn\'t go', 'won\'t go'],
+                    correct: 0,
+                    explanation: '⏰ PRETERIT : "yesterday" = marqueur temporel passé précis → PRETERIT obligatoire.',
+                    difficulty: 1
+                },
+                {
+                    id: 'conj14',
+                    question: 'Choose: "_____ you ever _____ from home?" (work)',
+                    options: ['Did / work', 'Have / worked', 'Do / work', 'Had / worked'],
+                    correct: 1,
+                    explanation: '🔗 PRESENT PERFECT avec "ever" : question sur l\'expérience de vie. "Have you ever worked..."',
+                    difficulty: 1
+                },
+                {
+                    id: 'conj15',
+                    question: 'Choose: "Paul _____ his job if they had paid him more." (not quit)',
+                    options: [
+                        'wouldn\'t quit',
+                        'wouldn\'t have quit',
+                        'didn\'t quit',
+                        'hasn\'t quit'
+                    ],
+                    correct: 1,
+                    explanation: '🔮 CONDITIONNEL PASSÉ (3rd conditional) : "wouldn\'t have quit" - hypothèse irréelle sur le passé.',
+                    difficulty: 3
+                },
+                {
+                    id: 'conj16',
+                    question: 'Choose: "If I _____ more self-discipline, I _____ telecommute." (have, can)',
+                    options: [
+                        'have / can',
+                        'had / could',
+                        'have / could',
+                        'had / can'
+                    ],
+                    correct: 1,
+                    explanation: '🔮 CONDITIONNEL PRÉSENT (2nd conditional) : "If I HAD... I COULD..." - hypothèse peu probable.',
+                    difficulty: 2
+                },
+                {
+                    id: 'conj17',
+                    question: 'Choose: "One ad _____ me when I was browsing the website." (strike)',
+                    options: ['struck', 'has struck', 'strikes', 'was striking'],
+                    correct: 0,
+                    explanation: '⏰ PRETERIT : "when I was browsing" situe l\'action dans le passé. "Strike" → "struck" au preterit.',
+                    difficulty: 2
+                },
+                {
+                    id: 'conj18',
+                    question: 'Choose: "I _____ for this company for 5 years now." (work)',
+                    options: [
+                        'worked',
+                        'have worked',
+                        'have been working',
+                        'am working'
+                    ],
+                    correct: 2,
+                    explanation: '🔗 PRESENT PERFECT CONTINUOUS : "for 5 years" + action qui continue = "have been working".',
+                    difficulty: 2
+                },
+                {
+                    id: 'conj19',
+                    question: 'Choose: "Paul _____ a column idea to them." (pitch)',
+                    options: ['pitched', 'has pitched', 'pitches', 'had pitched'],
+                    correct: 0,
+                    explanation: '⏰ PRETERIT : Narration d\'événements passés. "Pitch" → "pitched".',
+                    difficulty: 1
+                },
+                {
+                    id: 'conj20',
+                    question: 'Choose: "Technology _____ dramatically in recent years." (change)',
+                    options: [
+                        'changed',
+                        'has changed',
+                        'changes',
+                        'is changing'
+                    ],
+                    correct: 1,
+                    explanation: '🔗 PRESENT PERFECT : "in recent years" = période récente avec lien au présent.',
+                    difficulty: 2
+                }
+            ],
+
+            vocabulaire: [
+                // ===== SYNONYMES DU TEXTE =====
+                {
+                    id: 'voc1',
+                    question: 'Find the synonym of "to dismiss (an employee)" from the text:',
+                    options: ['to hire', 'to fire', 'to promote', 'to train'],
+                    correct: 1,
+                    explanation: '"To fire" = licencier, renvoyer. "Firing a telecommuter is easier..."',
+                    difficulty: 1
+                },
+                {
+                    id: 'voc2',
+                    question: 'Find the synonym of "the state of being alone" from the text:',
+                    options: ['solitude', 'freedom', 'flexibility', 'independence'],
+                    correct: 0,
+                    explanation: '"Solitude" = l\'état d\'être seul. "Working alone in remote solitude..."',
+                    difficulty: 1
+                },
+                {
+                    id: 'voc3',
+                    question: 'Find the expression meaning "to find something by chance" from the text:',
+                    options: ['to look for', 'to come across', 'to search for', 'to discover'],
+                    correct: 1,
+                    explanation: '"To come across" ou "to happen to" = trouver par hasard. "I happened to come across a site..."',
+                    difficulty: 2
+                },
+                {
+                    id: 'voc4',
+                    question: 'Find the verb meaning "to make a strong impression" from the text:',
+                    options: ['to contact', 'to pitch', 'to strike', 'to welcome'],
+                    correct: 2,
+                    explanation: '"To strike" (au figuré) = frapper, impressionner. "One ad struck me..."',
+                    difficulty: 2
+                },
+                {
+                    id: 'voc5',
+                    question: 'Find the verb meaning "to propose an idea convincingly":',
+                    options: ['to strike', 'to pitch', 'to fire', 'to turn in'],
+                    correct: 1,
+                    explanation: '"To pitch" = proposer, présenter (une idée). "I pitched a column idea to them."',
+                    difficulty: 2
+                },
+                // ===== DÉFINITIONS =====
+                {
+                    id: 'voc6',
+                    question: 'What is a "telecommuter"?',
+                    options: [
+                        'Someone who travels to work',
+                        'Someone who works from home/remotely',
+                        'A telephone operator',
+                        'A computer technician'
+                    ],
+                    correct: 1,
+                    explanation: 'Un "telecommuter" est une personne qui travaille à distance, généralement depuis son domicile.',
+                    difficulty: 1
+                },
+                {
+                    id: 'voc7',
+                    question: 'What is a "freelancer"?',
+                    options: [
+                        'A full-time employee',
+                        'A self-employed person who works for different clients',
+                        'An unemployed person',
+                        'A company manager'
+                    ],
+                    correct: 1,
+                    explanation: 'Un "freelancer" (travailleur indépendant) travaille à son compte pour différents clients.',
+                    difficulty: 1
+                },
+                {
+                    id: 'voc8',
+                    question: 'What does "deadline" mean?',
+                    options: [
+                        'A type of contract',
+                        'The final date to complete something',
+                        'A dangerous situation',
+                        'A work schedule'
+                    ],
+                    correct: 1,
+                    explanation: '"Deadline" = date limite, échéance. "Deliver things on deadline" = respecter les délais.',
+                    difficulty: 1
+                },
+                {
+                    id: 'voc9',
+                    question: 'What does "self-discipline" mean?',
+                    options: [
+                        'Being controlled by others',
+                        'The ability to control oneself and stay focused',
+                        'Working alone',
+                        'Following strict rules'
+                    ],
+                    correct: 1,
+                    explanation: '"Self-discipline" = autodiscipline, capacité à se contrôler et rester concentré sans supervision.',
+                    difficulty: 1
+                },
+                {
+                    id: 'voc10',
+                    question: 'What does "enthusiasm" mean?',
+                    options: [
+                        'Boredom',
+                        'Intense excitement and interest',
+                        'Fear',
+                        'Confusion'
+                    ],
+                    correct: 1,
+                    explanation: '"Enthusiasm" = enthousiasme, vif intérêt. "Welcomed with great enthusiasm."',
+                    difficulty: 1
+                },
+                // ===== VOCABULAIRE TELECOMMUTING =====
+                {
+                    id: 'voc11',
+                    question: '"Commute" refers to:',
+                    options: [
+                        'Working from home',
+                        'The journey between home and work',
+                        'A type of computer',
+                        'A work contract'
+                    ],
+                    correct: 1,
+                    explanation: '"Commute" = le trajet domicile-travail. "Eliminating commute time" = supprimer le temps de trajet.',
+                    difficulty: 1
+                },
+                {
+                    id: 'voc12',
+                    question: '"Distractions" in a home office are:',
+                    options: [
+                        'Work tasks',
+                        'Things that divert attention from work',
+                        'Computer programs',
+                        'Colleagues'
+                    ],
+                    correct: 1,
+                    explanation: 'Les "distractions" sont les éléments qui détournent l\'attention : TV, famille, tâches ménagères...',
+                    difficulty: 1
+                },
+                {
+                    id: 'voc13',
+                    question: '"Efficiency" means:',
+                    options: [
+                        'Working slowly',
+                        'Achieving maximum results with minimum effort',
+                        'Working many hours',
+                        'Being lazy'
+                    ],
+                    correct: 1,
+                    explanation: '"Efficiency" = efficacité, obtenir un maximum de résultats avec un minimum d\'efforts.',
+                    difficulty: 1
+                },
+                {
+                    id: 'voc14',
+                    question: '"Arrangement" in work context means:',
+                    options: [
+                        'Furniture placement',
+                        'An agreement or plan about how something works',
+                        'A musical composition',
+                        'A flower display'
+                    ],
+                    correct: 1,
+                    explanation: '"Arrangement" = accord, disposition. "Work arrangement" = organisation/modalités de travail.',
+                    difficulty: 1
+                },
+                {
+                    id: 'voc15',
+                    question: '"To turn in" work means:',
+                    options: [
+                        'To reject work',
+                        'To submit/deliver work',
+                        'To start work',
+                        'To refuse work'
+                    ],
+                    correct: 1,
+                    explanation: '"To turn in" = remettre, soumettre. "I get paid by what I turn in."',
+                    difficulty: 1
+                },
+                // ===== EXPRESSIONS IDIOMATIQUES =====
+                {
+                    id: 'voc16',
+                    question: '"The rat race" metaphorically refers to:',
+                    options: [
+                        'A running competition',
+                        'The stressful competitive routine of modern work life',
+                        'Animal racing',
+                        'A type of game'
+                    ],
+                    correct: 1,
+                    explanation: '"Rat race" = la course effrénée de la vie moderne, particulièrement les trajets quotidiens stressants.',
+                    difficulty: 2
+                },
+                {
+                    id: 'voc17',
+                    question: '"To think long and hard" means:',
+                    options: [
+                        'To think quickly',
+                        'To consider carefully and thoroughly',
+                        'To have difficulty thinking',
+                        'To think about length'
+                    ],
+                    correct: 1,
+                    explanation: '"Think long and hard" = réfléchir longuement et sérieusement, peser le pour et le contre.',
+                    difficulty: 1
+                },
+                {
+                    id: 'voc18',
+                    question: '"In-house employee" means:',
+                    options: [
+                        'An employee who works from home',
+                        'An employee who works at the company premises',
+                        'A part-time worker',
+                        'A domestic servant'
+                    ],
+                    correct: 1,
+                    explanation: '"In-house employee" = employé sur site, qui travaille dans les locaux de l\'entreprise.',
+                    difficulty: 1
+                },
+                {
+                    id: 'voc19',
+                    question: '"To accomplish" means:',
+                    options: [
+                        'To fail',
+                        'To achieve or complete successfully',
+                        'To start',
+                        'To plan'
+                    ],
+                    correct: 1,
+                    explanation: '"To accomplish" = accomplir, réaliser avec succès. "What I have accomplished as a telecommuter."',
+                    difficulty: 1
+                },
+                {
+                    id: 'voc20',
+                    question: '"Pervasive" (about technology) means:',
+                    options: [
+                        'Rare',
+                        'Spreading widely throughout',
+                        'Expensive',
+                        'Complicated'
+                    ],
+                    correct: 1,
+                    explanation: '"Pervasive" = omniprésent, qui se répand partout. "Technology becomes increasingly pervasive."',
+                    difficulty: 2
+                }
+            ]
+        };
+
+        // ==================== STATE MANAGEMENT ====================
+        
+        let state = {
+            currentMode: null,          // 'qcm' | 'conjugaison' | 'vocabulaire' | 'global'
+            currentQuestions: [],       // Questions de la série actuelle
+            currentIndex: 0,            // Index de la question actuelle
+            score: 0,                   // Score de la série
+            totalScore: 0,              // Score total de la session
+            streak: 0,                  // Série de bonnes réponses
+            errors: [],                 // Questions ratées (objets complets)
+            allErrors: [],              // Historique de toutes les erreurs
+            answeredQuestions: new Set(), // IDs des questions déjà répondues
+            seriesSize: 5,              // Nombre de questions par série
+            isRetryMode: false          // Mode révision des erreurs
+        };
+
+        // ==================== UTILITY FUNCTIONS ====================
+
+        /**
+         * Mélange un tableau (Fisher-Yates shuffle)
+         */
+        function shuffle(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        /**
+         * Sélectionne n questions aléatoires
+         */
+        function selectRandomQuestions(questions, n) {
+            const shuffled = shuffle(questions);
+            return shuffled.slice(0, Math.min(n, shuffled.length));
+        }
+
+        /**
+         * Récupère les questions selon le mode
+         */
+        function getQuestionsForMode(mode) {
+            if (mode === 'global') {
+                return [
+                    ...questionsDB.qcm,
+                    ...questionsDB.conjugaison,
+                    ...questionsDB.vocabulaire
+                ];
+            }
+            return questionsDB[mode] || [];
+        }
+
+        // ==================== UI FUNCTIONS ====================
+
+        /**
+         * Affiche un écran et cache les autres
+         */
+        function showScreen(screenId) {
+            ['menu-screen', 'quiz-screen', 'end-screen'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+        }
+
+        /**
+         * Met à jour les statistiques affichées
+         */
+        function updateStats() {
+            document.getElementById('current-score').textContent = state.score;
+            document.getElementById('streak').textContent = state.streak;
+            document.getElementById('errors-count').textContent = state.errors.length;
+            document.getElementById('remaining').textContent = 
+                state.currentQuestions.length - state.currentIndex;
+            
+            const progress = (state.currentIndex / state.currentQuestions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+        }
+
+        /**
+         * Affiche la question actuelle
+         */
+        function displayQuestion() {
+            if (state.currentIndex >= state.currentQuestions.length) {
+                showEndScreen();
+                return;
+            }
+
+            const question = state.currentQuestions[state.currentIndex];
+            const questionCard = document.getElementById('question-card');
+            
+            // Mélanger les options tout en gardant trace de la bonne réponse
+            const optionsWithIndex = question.options.map((opt, idx) => ({
+                text: opt,
+                originalIndex: idx
+            }));
+            const shuffledOptions = shuffle(optionsWithIndex);
+            
+            // Trouver le nouvel index de la bonne réponse
+            const newCorrectIndex = shuffledOptions.findIndex(
+                opt => opt.originalIndex === question.correct
+            );
+
+            // Stocker les infos pour la vérification
+            question._shuffledOptions = shuffledOptions;
+            question._correctShuffledIndex = newCorrectIndex;
+
+            // Déterminer le type de question pour l'affichage
+            let questionType = '';
+            if (state.currentMode === 'qcm' || question.id.startsWith('qcm')) {
+                questionType = '📝 Compréhension';
+            } else if (state.currentMode === 'conjugaison' || question.id.startsWith('conj')) {
+                questionType = '🔄 Conjugaison';
+            } else if (state.currentMode === 'vocabulaire' || question.id.startsWith('voc')) {
+                questionType = '📖 Vocabulaire';
+            }
+
+            questionCard.innerHTML = `
+                <div class="question-container">
+                    <div class="question-header">
+                        <span class="question-number">Question ${state.currentIndex + 1}/${state.currentQuestions.length}</span>
+                        <span class="question-type">${questionType}</span>
+                    </div>
+                    
+                    <p class="question-text">${question.question}</p>
+                    
+                    <div class="options">
+                        ${shuffledOptions.map((opt, idx) => `
+                            <div class="option" data-index="${idx}" onclick="selectOption(this, ${idx})">
+                                <span class="option-letter">${String.fromCharCode(65 + idx)}</span>
+                                <span class="option-text">${opt.text}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div id="feedback-container"></div>
+                    
+                    <div class="btn-container">
+                        <button class="btn btn-primary hidden" id="next-btn" onclick="nextQuestion()">
+                            Suivant ➡️
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            updateStats();
+        }
+
+        /**
+         * Gère la sélection d'une option
+         */
+        function selectOption(element, selectedIndex) {
+            const question = state.currentQuestions[state.currentIndex];
+            const options = document.querySelectorAll('.option');
+            
+            // Vérifier si déjà répondu
+            if (element.classList.contains('disabled')) return;
+
+            // Désactiver toutes les options
+            options.forEach(opt => opt.classList.add('disabled'));
+
+            const isCorrect = selectedIndex === question._correctShuffledIndex;
+
+            // Marquer la réponse sélectionnée
+            element.classList.add(isCorrect ? 'correct' : 'incorrect');
+
+            // Toujours montrer la bonne réponse
+            if (!isCorrect) {
+                options[question._correctShuffledIndex].classList.add('correct');
+            }
+
+            // Mettre à jour l'état
+            if (isCorrect) {
+                state.score++;
+                state.totalScore++;
+                state.streak++;
+            } else {
+                state.streak = 0;
+                state.errors.push(question);
+                if (!state.allErrors.find(e => e.id === question.id)) {
+                    state.allErrors.push(question);
+                }
+            }
+
+            state.answeredQuestions.add(question.id);
+
+            // Afficher le feedback
+            displayFeedback(isCorrect, question);
+
+            // Montrer le bouton suivant
+            document.getElementById('next-btn').classList.remove('hidden');
+
+            updateStats();
+        }
+
+        /**
+         * Affiche le feedback avec explication
+         */
+        function displayFeedback(isCorrect, question) {
+            const feedbackContainer = document.getElementById('feedback-container');
+            
+            feedbackContainer.innerHTML = `
+                <div class="feedback ${isCorrect ? 'correct' : 'incorrect'}">
+                    <div class="feedback-title">
+                        ${isCorrect ? '✅ Correct !' : '❌ Incorrect'}
+                    </div>
+                    <div class="feedback-explanation">
+                        ${question.explanation}
+                    </div>
+                </div>
+            `;
+        }
+
+        /**
+         * Passe à la question suivante
+         */
+        function nextQuestion() {
+            state.currentIndex++;
+            displayQuestion();
+        }
+
+        /**
+         * Affiche l'écran de fin de série
+         */
+        function showEndScreen() {
+            showScreen('end-screen');
+
+            const total = state.currentQuestions.length;
+            const score = state.score;
+            const percentage = Math.round((score / total) * 100);
+
+            let emoji, title, message;
+
+            if (percentage === 100) {
+                emoji = '🏆';
+                title = 'Parfait !';
+                message = 'Excellent travail ! Vous maîtrisez parfaitement ce sujet.';
+                document.getElementById('final-score').classList.add('perfect');
+            } else if (percentage >= 80) {
+                emoji = '🎉';
+                title = 'Très bien !';
+                message = 'Continuez comme ça, vous êtes sur la bonne voie !';
+            } else if (percentage >= 60) {
+                emoji = '👍';
+                title = 'Bien !';
+                message = 'Des progrès, mais il reste du travail sur certaines questions.';
+            } else {
+                emoji = '💪';
+                title = 'À améliorer';
+                message = 'Ne vous découragez pas ! Revoyez les erreurs et réessayez.';
+            }
+
+            document.getElementById('end-emoji').textContent = emoji;
+            document.getElementById('end-title').textContent = title;
+            document.getElementById('final-score').textContent = `${score}/${total}`;
+            document.getElementById('final-score').classList.toggle('perfect', percentage === 100);
+            document.getElementById('end-message').textContent = message;
+
+            // Afficher les erreurs si il y en a
+            const errorsContainer = document.getElementById('errors-container');
+            const retryBtn = document.getElementById('retry-errors-btn');
+
+            if (state.errors.length > 0) {
+                errorsContainer.classList.remove('hidden');
+                retryBtn.classList.remove('hidden');
+                
+                document.getElementById('errors-display').innerHTML = state.errors.map(err => `
+                    <div class="error-item">
+                        <strong>Q:</strong> ${err.question}<br>
+                        <small style="color: var(--success)">✓ ${err.options[err.correct]}</small>
+                    </div>
+                `).join('');
+            } else {
+                errorsContainer.classList.add('hidden');
+                retryBtn.classList.add('hidden');
+            }
+        }
+
+        // ==================== NAVIGATION FUNCTIONS ====================
+
+        /**
+         * Démarre un mode d'entraînement
+         */
+        function startMode(mode) {
+            state.currentMode = mode;
+            state.currentIndex = 0;
+            state.score = 0;
+            state.errors = [];
+            state.isRetryMode = false;
+
+            const allQuestions = getQuestionsForMode(mode);
+            
+            // Filtrer les questions déjà parfaitement maîtrisées (optionnel)
+            // Pour l'instant, on prend des questions aléatoires
+            state.currentQuestions = selectRandomQuestions(allQuestions, state.seriesSize);
+
+            showScreen('quiz-screen');
+            displayQuestion();
+        }
+
+        /**
+         * Relance les questions ratées
+         */
+        function retryErrors() {
+            if (state.errors.length === 0) {
+                continuePractice();
+                return;
+            }
+
+            state.currentQuestions = shuffle([...state.errors]);
+            state.currentIndex = 0;
+            state.score = 0;
+            state.errors = [];
+            state.isRetryMode = true;
+
+            showScreen('quiz-screen');
+            displayQuestion();
+        }
+
+        /**
+         * Continue avec une nouvelle série
+         */
+        function continuePractice() {
+            // Si des erreurs persistent, les inclure
+            if (state.errors.length > 0) {
+                retryErrors();
+            } else {
+                startMode(state.currentMode);
+            }
+        }
+
+        /**
+         * Retour au menu principal
+         */
+        function backToMenu() {
+            state = {
+                currentMode: null,
+                currentQuestions: [],
+                currentIndex: 0,
+                score: 0,
+                totalScore: state.totalScore, // Garder le score total
+                streak: 0,
+                errors: [],
+                allErrors: state.allErrors, // Garder l'historique
+                answeredQuestions: state.answeredQuestions,
+                seriesSize: 5,
+                isRetryMode: false
+            };
+            showScreen('menu-screen');
+        }
+
+        // ==================== KEYBOARD SHORTCUTS ====================
+
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('quiz-screen').classList.contains('hidden')) return;
+
+            const options = document.querySelectorAll('.option:not(.disabled)');
+            
+            // Touches A, B, C, D ou 1, 2, 3, 4
+            const keyMap = {
+                'a': 0, '1': 0,
+                'b': 1, '2': 1,
+                'c': 2, '3': 2,
+                'd': 3, '4': 3
+            };
+
+            const key = e.key.toLowerCase();
+            
+            if (key in keyMap && options.length > keyMap[key]) {
+                options[keyMap[key]].click();
+            }
+
+            // Enter ou Espace pour passer à la question suivante
+            if ((e.key === 'Enter' || e.key === ' ') && 
+                !document.getElementById('next-btn').classList.contains('hidden')) {
+                e.preventDefault();
+                nextQuestion();
+            }
+        });
+
+        // ==================== INITIALIZATION ====================
+
+        // Afficher le menu au chargement
+        showScreen('menu-screen');
+
+        console.log('🎓 English Revision App loaded successfully!');
+        console.log(`📚 Total questions: ${
+            questionsDB.qcm.length + 
+            questionsDB.conjugaison.length + 
+            questionsDB.vocabulaire.length
+        }`);
+    </script>
+</body>
+</html>
